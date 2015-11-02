@@ -89,6 +89,6 @@ However for this type of meta (singular), there is an even simpler way to implem
 
         @Override
         public int time() {
-            return this.time;
+            return this.getValue();
         }
     }
