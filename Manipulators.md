@@ -72,3 +72,23 @@ To implement a manipulator you will need to implement the interface, and create 
                 .set(Keys.TIME, this.time);
         }
     }
+
+However for this type of meta (singular), there is an even simpler way to implement it.
+
+    import uk.jamierocks.lexteam.ygd.game.impl.meta.manipulator.AbstractSingularMeta;
+
+    public class ExampleTimeMeta extends AbstractSingularMeta<Integer> implements TimeMeta {
+
+        public ExampleTimeMeta(Integer time) {
+            super(Keys.TIME, time);
+        }
+
+        public ExampleTimeMeta() {
+            this(5);
+        }
+
+        @Override
+        public int time() {
+            return this.time;
+        }
+    }
