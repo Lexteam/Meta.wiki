@@ -79,16 +79,19 @@ However for this type of meta (singular), there is an even simpler way to implem
 
     public class ExampleTimeMeta extends AbstractSingularMeta<Integer> implements TimeMeta {
 
+        // We have to use Integer here, because int cannot be used within generics
         public ExampleTimeMeta(Integer time) {
             super(Keys.TIME, time);
         }
 
+        // Same as above example
         public ExampleTimeMeta() {
             this(5);
         }
 
         @Override
         public int time() {
+            // Here we use a method provided by AbstractSingularMeta.
             return this.getValue();
         }
     }
