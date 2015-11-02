@@ -17,4 +17,6 @@ The value can be manipulated by using the value functions provided.
 The manipulator will now have time down as being 5, however this does NOT mean the holder will have been changed.
 To change the MetaHolder you will have to apply the manipulator to it.
 
+You may notice the above example makes use of a 'Keys' class - the creation of Keys will be covered in another page.
+
     holder.applyMeta(meta);
