@@ -24,7 +24,7 @@ meta.offer(Keys.TIME, 5);
 The manipulator will now have time down as being 5, however this does NOT mean the holder will have been changed.
 To change the MetaHolder you will have to apply the manipulator to it.
 
-You may notice the above example makes use of a 'Keys' class - the creation of Keys will be covered in another page.
+You may notice the above example makes use of a 'Keys' class - these will be covered in a future page.
 
 ```java
 holder.applyMeta(meta);
