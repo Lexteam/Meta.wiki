@@ -1,10 +1,13 @@
 The following page will try to explain what a manipulator is and how to use them.
 
+Creation
+========
+
 A Manipulator is a standalone object, that can be manipulated. It is used for holding meta.
 
     import uk.jamierocks.meta.api.manipulator.MetaManipulator;
 
-    public class ExampleMeta implements MetaManipulator {
+    public class TimeMeta implements MetaManipulator {
 
         int time();
     }
@@ -20,3 +23,52 @@ To change the MetaHolder you will have to apply the manipulator to it.
 You may notice the above example makes use of a 'Keys' class - the creation of Keys will be covered in another page.
 
     holder.applyMeta(meta);
+
+Implementing
+============
+
+To implement a manipulator you will need to implement the interface, and create two constructors.
+
+    import uk.jamierocks.lexteam.ygd.core.meta.MetaContainer;
+    import uk.jamierocks.meta.impl.manipulator.AbstractMeta;
+    import uk.jamierocks.lexteam.ygd.game.impl.meta.LexMetaContainer;
+
+    public class ExampleTimeMeta extends AbstractMeta implements TimeMeta {
+
+        private int time; // See how this is NOT final
+
+        // This is the first constructor
+        public ExampleTimeMeta(int time) {
+            this.time = time;
+            this.registerGettersAndSetters();
+        }
+
+        // Notice how this constructor takes no arguments
+        // The constructor calls the first constructor with default values
+        // You may want to consider creating a MetaConstants object, to store
+        // all the default values.
+        public ExampleTimeMeta() {
+            this(5);
+        }
+
+        @Override
+        public int time() {
+            return this.time;
+        }
+
+        public void setTime(int time) {
+            this.time = time;
+        }
+
+        @Override
+        protected void registerGettersAndSetters() {
+            this.registerGetter(Keys.TIME, ExampleTimeMeta.this::time);
+            this.registerSetter(Keys.TIME, ExampleTimeMeta.this::setTime);
+        }
+
+        @Override
+        public MetaContainer toContainer() {
+            return new LexMetaContainer()
+                .set(Keys.TIME, this.time);
+        }
+    }
