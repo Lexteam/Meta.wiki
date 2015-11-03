@@ -17,7 +17,7 @@ import uk.jamierocks.meta.api.value.Value;
 
 public final class Keys extends KeysBase {
 
-    public final Key<Value<Integer>> TIME = newSingleKey(Value.class, Queries.TIME);
+    public static final Key<Value<Integer>> TIME = newSingleKey(Value.class, Queries.TIME);
 }
 ```
 
