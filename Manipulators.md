@@ -8,7 +8,7 @@ A Manipulator is a standalone object, that can be manipulated. It is used for ho
 ```java
 import uk.jamierocks.meta.api.manipulator.MetaManipulator;
 
-public class TimeMeta implements MetaManipulator {
+public interface TimeMeta implements MetaManipulator {
 
     int time();
 }
