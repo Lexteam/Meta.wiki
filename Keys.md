@@ -23,4 +23,4 @@ public final class Keys extends KeysBase {
 
 Keys are unique and therefore you should only ever pass around ONE instance of it, hence the reason Keys is useful.
 
-As a helping-hand, I have make `KeysBase` and abstract class containing methods from `KeyFactory` and related.
+As a helping-hand, I have make `KeysBase` an abstract class containing methods from `KeyFactory` and related.
