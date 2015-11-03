@@ -12,13 +12,13 @@ Most applications that use Meta API will choose to create a final class to conta
 ```java
 import uk.jamierocks.meta.api.MetaQuery;
 import uk.jamierocks.meta.api.key.Key;
-import uk.jamierocks.meta.api.key.KeyHelper;
+import uk.jamierocks.meta.api.key.KeyFactory;
 import uk.jamierocks.meta.api.value.Value;
 
 public final class Keys {
 
-    public final Key<Value<Integer>> TIME = KeyHelper.newSingleKey(Value.class, MetaQuery.of("Time"));
+    public final Key<Value<Integer>> TIME = KeyFactory.newSingleKey(Value.class, MetaQuery.of("Time"));
 }
 ```
 
-Keys are unique and therefor you should only ever pass around ONE instance of it, hence the reason Keys is useful.
+Keys are unique and therefore you should only ever pass around ONE instance of it, hence the reason Keys is useful.
