@@ -105,3 +105,33 @@ public class ExampleTimeMeta extends AbstractSingularMeta<Integer> implements Ti
     }
 }
 ```
+
+Builders
+========
+
+Not only do manipulators require an implementation as seen above, they require a ManipulatorBuilder.
+
+```java
+import uk.jamierocks.lexteam.ygd.core.meta.builder.MetaManipulatorBuilder;
+
+public class TimeMetaBuilder implements MetaManipulatorBuilder<TimeMeta> {
+
+    @Override
+    public TimeMeta create() {
+        return new ExampleTimeMeta();
+    }
+
+    @Override
+    public Class<TimeMeta> getType() {
+        return TimeMeta.class;
+    }
+}
+```
+
+They need to be registered using:
+
+```java
+import uk.jamierocks.lexteam.ygd.core.meta.builder.Builders;
+
+Builders.registerBuilder(new TimeMetaBuilder());
+```
