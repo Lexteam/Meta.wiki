@@ -10,8 +10,13 @@ The above above example shows an example of using ValueHolders, something of whi
 Most applications that use Meta API will choose to create a final class to contain all the Keys.
 
 ```java
+import uk.jamierocks.meta.api.MetaQuery;
+import uk.jamierocks.meta.api.key.Key;
+import uk.jamierocks.meta.api.key.KeyHelper;
+import uk.jamierocks.meta.api.value.Value;
+
 public final class Keys {
 
-    public final Key<Value<Integer>> TIME = KeyHelper.newSingleKey(Value.class); //TODO
+    public final Key<Value<Integer>> TIME = KeyHelper.newSingleKey(Value.class, MetaQuery.of("Time"));
 }
 ```
