@@ -135,3 +135,5 @@ import uk.jamierocks.lexteam.ygd.core.meta.builder.Builders;
 
 Builders.registerBuilder(new TimeMetaBuilder());
 ```
+
+Builders are used for constructing manipulators filled with default data.
