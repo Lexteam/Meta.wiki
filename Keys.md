@@ -12,7 +12,6 @@ Most applications that use Meta API will choose to create a final class to conta
 ```java
 import uk.jamierocks.meta.api.key.Key;
 import uk.jamierocks.meta.api.key.KeysBase;
-import uk.jamierocks.meta.api.key.KeyFactory;
 import uk.jamierocks.meta.api.value.Value;
 
 public final class Keys extends KeysBase {
