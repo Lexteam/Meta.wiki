@@ -10,15 +10,17 @@ The above above example shows an example of using ValueHolders, something of whi
 Most applications that use Meta API will choose to create a final class to contain all the Keys.
 
 ```java
-import uk.jamierocks.meta.api.MetaQuery;
 import uk.jamierocks.meta.api.key.Key;
+import uk.jamierocks.meta.api.key.KeysBase;
 import uk.jamierocks.meta.api.key.KeyFactory;
 import uk.jamierocks.meta.api.value.Value;
 
-public final class Keys {
+public final class Keys extends KeysBase {
 
-    public final Key<Value<Integer>> TIME = KeyFactory.newSingleKey(Value.class, MetaQuery.of("Time"));
+    public final Key<Value<Integer>> TIME = newSingleKey(Value.class, Queries.TIME);
 }
 ```
 
 Keys are unique and therefore you should only ever pass around ONE instance of it, hence the reason Keys is useful.
+
+As a helping-hand, I have make `KeysBase` and abstract class containing methods from `KeyFactory` and related.
