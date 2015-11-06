@@ -36,9 +36,9 @@ Implementing
 To implement a manipulator you will need to implement the interface, and create two constructors.
 
 ```java
-import uk.jamierocks.lexteam.ygd.core.meta.MetaContainer;
+import uk.jamierocks.meta.api.manipulator.MetaContainer;
 import uk.jamierocks.meta.impl.manipulator.AbstractMeta;
-import uk.jamierocks.lexteam.ygd.game.impl.meta.LexMetaContainer;
+import uk.jamierocks.meta.impl.LexMetaContainer;
 
 public class ExampleTimeMeta extends AbstractMeta implements TimeMeta {
 
@@ -84,7 +84,7 @@ public class ExampleTimeMeta extends AbstractMeta implements TimeMeta {
 However for this type of meta (singular), there is an even simpler way to implement it.
 
 ```java
-import uk.jamierocks.lexteam.ygd.game.impl.meta.manipulator.AbstractSingularMeta;
+import uk.jamierocks.meta.impl.manipulator.AbstractSingularMeta;
 
 public class ExampleTimeMeta extends AbstractSingularMeta<Integer> implements TimeMeta {
 
@@ -112,7 +112,7 @@ Builders
 Not only do manipulators require an implementation as seen above, they require a ManipulatorBuilder.
 
 ```java
-import uk.jamierocks.lexteam.ygd.core.meta.builder.MetaManipulatorBuilder;
+import uk.jamierocks.meta.api.builder.MetaManipulatorBuilder;
 
 public class TimeMetaBuilder implements MetaManipulatorBuilder<TimeMeta> {
 
@@ -131,7 +131,7 @@ public class TimeMetaBuilder implements MetaManipulatorBuilder<TimeMeta> {
 They need to be registered using:
 
 ```java
-import uk.jamierocks.lexteam.ygd.core.meta.builder.Builders;
+import uk.jamierocks.meta.api.builder.Builders;
 
 Builders.registerBuilder(new TimeMetaBuilder());
 ```
